@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Lucky — developer who builds loud stuff. 18 public repos: Zoya 4.0 language, Gesture Link ISL translator, Meridian study planner, NOVA Desk, Dead Signal and more. Live GitHub feed, 3D playground and demos." />
+    <meta name="theme-color" content="#12120e" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Lucky — builds loud stuff" />
+    <meta property="og:description" content="Programming language, ISL translator, study planner, PC doctor and a Godot game — 18 public repos and counting." />
+    <meta property="og:type" content="website" />
     <link rel="icon" href="data:," />
     <title>Lucky — builds loud stuff</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,6 +42,7 @@
         --dot-ts: #3178c6;
         --dot-js: #b7950b;
         --dot-html: #e34c26;
+        --dot-gd: #355570;
         --shadow-hard: 6px 6px 0 var(--ink);
         --shadow-hard-sm: 4px 4px 0 var(--ink);
       }
@@ -61,7 +68,35 @@
       }
 
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+      :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+      .skip-link { position: fixed; top: -60px; left: 16px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; border: 2px solid var(--lime); transition: top .18s ease; }
+      .skip-link:focus { top: 12px; }
+      /* ---------- Sticky nav ---------- */
+      .topnav { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 2px solid var(--line); }
+      .topnav-inner { max-width: 1100px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; gap: 6px; }
+      .topnav-brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -.02em; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; flex: none; }
+      .topnav-brand i { width: 10px; height: 10px; background: var(--lime); border: 2px solid var(--line); border-radius: 50%; display: inline-block; }
+      .topnav-links { margin-left: auto; display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .topnav-links::-webkit-scrollbar { display: none; }
+      .topnav-links a { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-decoration: none; padding: 7px 11px; border-radius: 999px; white-space: nowrap; border: 1.5px solid transparent; }
+      .topnav-links a:hover { color: var(--ink); background: var(--surface-2); }
+      .topnav-links a.active { background: var(--ink); color: var(--bg); border-color: var(--line); }
+      .topnav-links a.nav-cta { background: var(--lime); color: #12120e; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--ink); margin-left: 6px; }
+      .topnav-links a.nav-cta:hover { background: var(--lime); transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+      @media (max-width: 640px) { .topnav-brand span { display: none; } .topnav-links a { padding: 7px 9px; font-size: 12px; } }
+      /* hero quick stats */
+      .hero-stats { display: flex; flex-wrap: wrap; gap: 0; margin-top: 22px; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-hard-sm); max-width: 520px; }
+      .hero-stats div { flex: 1 1 0; padding: 10px 14px; text-align: center; }
+      .hero-stats div + div { border-left: 1.5px solid var(--line-soft); }
+      .hero-stats b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 20px; line-height: 1; }
+      .hero-stats span { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+      .search-wrap { position: relative; flex: 1 1 220px; display: flex; }
+      .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; min-height: 32px !important; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); font-weight: 800; cursor: pointer; display: none; align-items: center; justify-content: center; line-height: 1; }
+      .search-clear.show { display: inline-flex; }
+      .search-count { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); align-self: center; white-space: nowrap; }
+      kbd { font-family: "IBM Plex Mono", monospace; font-size: 11px; border: 1.5px solid var(--line-soft); border-bottom-width: 2.5px; border-radius: 6px; padding: 1px 6px; background: var(--surface-2); color: var(--ink-2); }
+      @media print { #asciiWrap, #glow, #progress, .ticker, .topnav, #chatFab, #chatPanel, #toTop, .stage-card { display: none !important; } body { background: #fff; } .wrap { padding-bottom: 20px; } }
       body {
         margin: 0;
         background: var(--bg);
@@ -138,6 +173,7 @@
       .ticker-track .star { color: var(--lime); }
       @media (prefers-reduced-motion: no-preference) {
         .ticker-track { animation: tick 26s linear infinite; }
+        .ticker:hover .ticker-track { animation-play-state: paused; }
         @keyframes tick { to { transform: translateX(-50%); } }
       }
 
@@ -152,13 +188,13 @@
       }
       .status-line {
         display: inline-flex; align-items: center; gap: 8px;
-        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
-        color: var(--ink); background: var(--lime);
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 700;
+        color: #fffef7; background: #12120e;
         border: 2px solid var(--line); border-radius: 999px;
-        padding: 6px 13px; box-shadow: 3px 3px 0 var(--ink);
+        padding: 6px 13px; box-shadow: 3px 3px 0 rgba(18,18,14,.45);
         transform: rotate(-1.2deg);
       }
-      .pulse { width: 8px; height: 8px; border-radius: 50%; background: #12120e; flex: none; }
+      .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex: none; }
       @media (prefers-reduced-motion: no-preference) {
         .pulse { animation: pulse 2s ease-in-out infinite; }
         @keyframes pulse { 0%,100% { transform: scale(1);} 50% { transform: scale(1.5);} }
@@ -449,6 +485,22 @@
       footer a:hover { text-decoration: underline; }
       footer .right { margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
 
+      /* polish: card lift + clearer interactive affordances */
+      .proj { transition: box-shadow .18s ease; }
+      .proj:hover { box-shadow: 8px 8px 0 var(--ink); }
+      .lab { transition: box-shadow .18s ease, background .18s ease; }
+      .lab:hover { box-shadow: var(--shadow-hard-sm); }
+      .repo-row .rname a { text-underline-offset: 3px; }
+      .chipbtn { transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+      .chipbtn:hover { transform: translateY(-1px); }
+      .chipbtn:active { transform: translateY(1px); }
+      @media (max-width: 760px) {
+        #chatFab { bottom: 62px; right: 12px; padding: 10px 14px; font-size: 13px; }
+        #toTop { bottom: 12px; right: 12px; padding: 8px 13px; }
+        #chatPanel { right: 12px; bottom: 112px; }
+        .hero-stats { max-width: none; }
+        .search-count { width: 100%; }
+      }
       @media (max-width: 860px) {
         .hero-grid { grid-template-columns: 1fr; gap: 26px; }
         .stage { height: 320px; }
@@ -467,6 +519,7 @@
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to projects ↓</a>
     <div id="asciiWrap" aria-hidden="true">
       <canvas id="asciiBg"></canvas>
       <div id="asciiVeil"></div>
@@ -477,7 +530,7 @@
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track" id="tickerTrack">
         <span>Shipping real stuff</span><span class="star">✦</span>
-        <span>10 public repos</span><span class="star">✦</span>
+        <span>18 public repos</span><span class="star">✦</span>
         <span>Building in public</span><span class="star">✦</span>
         <span>Open source · local-first</span><span class="star">✦</span>
         <span>Python · TypeScript · Godot</span><span class="star">✦</span>
@@ -485,22 +538,42 @@
       </div>
     </div>
 
-    <div class="wrap">
+    <nav class="topnav" aria-label="Portfolio sections">
+      <div class="topnav-inner">
+        <a class="topnav-brand" href="#top" aria-label="Lucky — back to top"><i aria-hidden="true"></i>LUCKY<span> ✦</span></a>
+        <div class="topnav-links" id="topNavLinks">
+          <a href="#github" data-nav="github">GitHub</a>
+          <a href="#projects" data-nav="projects">Projects</a>
+          <a href="#repos" data-nav="repos">All repos</a>
+          <a href="#lab" data-nav="lab">In the lab</a>
+          <a href="#demos" data-nav="demos">Demos</a>
+          <a class="nav-cta" href="#contact">Contact ↗</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="wrap" id="main">
 
       <!-- ================= HERO ================= -->
-      <header class="hero">
+      <header class="hero" id="top">
         <div class="hero-grid">
           <div>
             <div class="avatar-row">
               <img class="avatar" src="data:image/jpeg;base64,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" alt="GitHub avatar of Lucky" width="76" height="76" />
-              <span class="status-line"><span class="pulse" aria-hidden="true"></span> <span id="heroStatus">last pushed · 30 Nov 2026 — zoya-easy-code</span></span>
+              <span class="status-line"><span class="pulse" aria-hidden="true"></span> <span id="heroStatus">last pushed · 2 Dec 2026 — notebookworrk-cyber</span></span>
             </div>
             <h1>Lucky<br /><span class="outline">builds</span> <span class="hl">loud</span><br />stuff.</h1>
             <p class="role">Developer making <span class="rotator" id="rotator">AI tools</span> that actually ship.</p>
-            <p class="bio">A programming language, an ISL translator, a study planner and a PC doctor — <strong>10 public repos and counting</strong>. No cap, scroll down and check the receipts.</p>
+            <p class="bio">A programming language, an ISL translator, a study planner, a PC doctor and a Godot game with a scout drone — <strong>18 public repos and counting</strong>. No cap, scroll down and check the receipts.</p>
             <div class="meta-row">
               <button class="meta-chip mono" id="copyUser" type="button" title="Copy GitHub username" style="cursor:pointer">@notebookworrk-cyber ⧉ copy</button>
               <span class="meta-chip">on GitHub since Mar 2026</span>
+            </div>
+            <div class="hero-stats" aria-label="Quick stats">
+              <div><b>18</b><span>Repos</span></div>
+              <div><b>7 ★</b><span>Stars</span></div>
+              <div><b>5</b><span>Languages</span></div>
+              <div><b>2</b><span>Live apps</span></div>
             </div>
             <div class="cta-row">
               <a class="btn primary" href="https://github.com/notebookworrk-cyber" target="_blank" rel="noopener">
@@ -540,7 +613,7 @@
       </header>
 
       <!-- ================= GITHUB STATUS ================= -->
-      <section aria-labelledby="gh-h" class="reveal">
+      <section aria-labelledby="gh-h" class="reveal" id="github">
         <div class="sec-head">
           <h2 id="gh-h">GitHub status — <span class="u">the receipts</span></h2>
           <span class="sec-note"><span class="live-dot" id="liveDot" aria-hidden="true"></span><span id="ghLiveStatus">live · fetching fresh data from GitHub…</span></span>
@@ -549,38 +622,38 @@
           <div class="gh-head">
             <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="color:var(--ink-2)"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
             <a class="who" href="https://github.com/notebookworrk-cyber" target="_blank" rel="noopener">notebookworrk-cyber</a>
-            <span class="snap" id="ghSynced">snapshot 1 Dec 2026 · <a href="https://github.com/notebookworrk-cyber" target="_blank" rel="noopener">see it live →</a></span>
+            <span class="snap" id="ghSynced">snapshot 2 Dec 2026 · <a href="https://github.com/notebookworrk-cyber" target="_blank" rel="noopener">see it live →</a></span>
           </div>
           <div class="stat-grid">
-            <div class="stat"><div class="num count" id="statRepos" data-to="10">10</div><div class="lbl">Public repositories</div></div>
-            <div class="stat"><div class="num count" id="statStars" data-to="4">4</div><div class="lbl">Stars earned</div></div>
+            <div class="stat"><div class="num count" id="statRepos" data-to="18">18</div><div class="lbl">Public repositories</div></div>
+            <div class="stat"><div class="num count" id="statStars" data-to="7">7</div><div class="lbl">Stars earned</div></div>
             <div class="stat"><div class="num count" id="statMonths" data-to="8">8</div><div class="lbl">Months on GitHub</div></div>
             <div class="stat"><div class="num count" id="statLangs" data-to="5">5</div><div class="lbl">Languages in active use</div></div>
           </div>
           <div class="gh-cols">
             <div class="gh-col">
               <h3>Language mix — 5 largest repos</h3>
-              <div class="langbar" id="langBar" role="img" aria-label="TypeScript 47 percent, Python 43 percent, JavaScript 5 percent, CSS 4 percent">
-                <span style="width:47.4%;background:#3178c6"></span>
-                <span style="width:42.9%;background:#3572A5"></span>
-                <span style="width:5.2%;background:#e3b341"></span>
-                <span style="width:4.4%;background:#663399"></span>
+              <div class="langbar" id="langBar" role="img" aria-label="TypeScript 36 percent, HTML 35 percent, Python 25 percent, JavaScript 3 percent">
+                <span style="width:36.0%;background:#3178c6"></span>
+                <span style="width:35.4%;background:#e34c26"></span>
+                <span style="width:25.1%;background:#3572A5"></span>
+                <span style="width:3.4%;background:#e3b341"></span>
               </div>
               <ul class="lang-list" id="langList">
-                <li><span class="dot" style="background:#3178c6"></span>TypeScript <span class="pct">47.4%</span></li>
-                <li><span class="dot" style="background:#3572A5"></span>Python <span class="pct">42.9%</span></li>
-                <li><span class="dot" style="background:#e3b341"></span>JavaScript <span class="pct">5.2%</span></li>
-                <li><span class="dot" style="background:#663399"></span>CSS <span class="pct">4.4%</span></li>
+                <li><span class="dot" style="background:#3178c6"></span>TypeScript <span class="pct">36.0%</span></li>
+                <li><span class="dot" style="background:#e34c26"></span>HTML <span class="pct">35.4%</span></li>
+                <li><span class="dot" style="background:#3572A5"></span>Python <span class="pct">25.1%</span></li>
+                <li><span class="dot" style="background:#e3b341"></span>JavaScript <span class="pct">3.4%</span></li>
               </ul>
             </div>
             <div class="gh-col">
               <h3>Recent activity</h3>
               <ul class="activity" id="activityList">
-                <li><span class="when">30 Nov</span><span class="act-tag">push</span><span>Pushed to <a href="https://github.com/notebookworrk-cyber/zoya-easy-code" target="_blank" rel="noopener">zoya-easy-code</a></span></li>
-                <li><span class="when">28 Nov</span><span class="act-tag new">new repo</span><span>Created <a href="https://github.com/notebookworrk-cyber/nova-desk" target="_blank" rel="noopener">nova-desk</a></span></li>
-                <li><span class="when">24 Nov</span><span class="act-tag">push</span><span>Shipped Meridian — <a href="https://github.com/notebookworrk-cyber/notebookworrk-cyber.github.io" target="_blank" rel="noopener">notebookworrk-cyber.github.io</a></span></li>
-                <li><span class="when">17 Nov</span><span class="act-tag">push</span><span>Pushed to <a href="https://github.com/notebookworrk-cyber/gesture-link" target="_blank" rel="noopener">gesture-link</a></span></li>
-                <li><span class="when">12 Nov</span><span class="act-tag">push</span><span>Updated <a href="https://github.com/notebookworrk-cyber/zoya-easy-code" target="_blank" rel="noopener">zoya-easy-code</a> profile &amp; README</span></li>
+                <li><span class="when">2 Dec</span><span class="act-tag new">new repo</span><span>Created <a href="https://github.com/notebookworrk-cyber/dead-signal" target="_blank" rel="noopener">dead-signal</a> — Godot 4.7 game with a scout drone</span></li>
+                <li><span class="when">2 Dec</span><span class="act-tag new">new repo</span><span>Created <a href="https://github.com/notebookworrk-cyber/clipforge" target="_blank" rel="noopener">clipforge</a>, <a href="https://github.com/notebookworrk-cyber/codeatlas" target="_blank" rel="noopener">codeatlas</a> &amp; <a href="https://github.com/notebookworrk-cyber/airboard" target="_blank" rel="noopener">airboard</a></span></li>
+                <li><span class="when">2 Dec</span><span class="act-tag new">new repo</span><span>Created <a href="https://github.com/notebookworrk-cyber/studentos-one" target="_blank" rel="noopener">studentos-one</a> &amp; <a href="https://github.com/notebookworrk-cyber/studentos-mobile" target="_blank" rel="noopener">studentos-mobile</a></span></li>
+                <li><span class="when">1 Dec</span><span class="act-tag new">new repo</span><span>Created <a href="https://github.com/notebookworrk-cyber/student-os-rebirth" target="_blank" rel="noopener">student-os-rebirth</a></span></li>
+                <li><span class="when">1 Dec</span><span class="act-tag new">new repo</span><span>Created <a href="https://github.com/notebookworrk-cyber/lucky-portfolio" target="_blank" rel="noopener">lucky-portfolio</a> — this very page</span></li>
               </ul>
             </div>
           </div>
@@ -588,10 +661,10 @@
       </section>
 
       <!-- ================= FEATURED ================= -->
-      <section aria-labelledby="feat-h" class="reveal">
+      <section aria-labelledby="feat-h" class="reveal" id="projects">
         <div class="sec-head">
           <h2 id="feat-h">The <span class="u-lime">main characters</span></h2>
-          <span class="sec-note">pinned on GitHub · hover / touch — they tilt in 3d</span>
+          <span class="sec-note">flagship + the newest drops · hover / touch — they tilt in 3d</span>
         </div>
         <div class="proj-grid">
 
@@ -605,7 +678,7 @@
             <div class="proj-foot">
               <span class="lang"><span class="dot" style="background:var(--dot-py)"></span>Python</span>
               <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>2</span>
-              <span class="mono" style="font-size:12px;color:var(--ink-3)">pushed 30 Nov 2026</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3)">pushed 2 Dec 2026</span>
               <span class="proj-links"><a href="https://github.com/notebookworrk-cyber/zoya-easy-code" target="_blank" rel="noopener">Repo →</a></span>
             </div>
           </article>
@@ -621,7 +694,7 @@
             <div class="proj-foot">
               <span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span>
               <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>1</span>
-              <span class="mono" style="font-size:12px;color:var(--ink-3)">pushed 17 Nov 2026</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3)">pushed 2 Dec 2026</span>
               <span class="proj-links"><a href="https://notebookworrk-cyber.github.io/gesture-link/" target="_blank" rel="noopener">Live →</a><a href="https://github.com/notebookworrk-cyber/gesture-link" target="_blank" rel="noopener">Repo →</a></span>
             </div>
           </article>
@@ -636,8 +709,8 @@
             <div class="tags"><span class="tag">pwa</span><span class="tag">study-planner</span><span class="tag">local-first</span><span class="tag">offline</span></div>
             <div class="proj-foot">
               <span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span>
-              <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>0</span>
-              <span class="mono" style="font-size:12px;color:var(--ink-3)">pushed 24 Nov 2026</span>
+              <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>1</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3)">pushed 2 Dec 2026</span>
               <span class="proj-links"><a href="https://notebookworrk-cyber.github.io/" target="_blank" rel="noopener">Live →</a><a href="https://github.com/notebookworrk-cyber/notebookworrk-cyber.github.io" target="_blank" rel="noopener">Repo →</a></span>
             </div>
           </article>
@@ -645,7 +718,7 @@
           <article class="proj tilt" style="--bar:#2f6bff">
             <div class="proj-top">
               <h3><a href="https://github.com/notebookworrk-cyber/nova-desk" target="_blank" rel="noopener">NOVA Desk 2.0</a></h3>
-              <span class="flag">Newest drop</span>
+              <span class="flag">Desktop app</span>
             </div>
             <p>A Windows PC maintenance and diagnostics app — safe storage cleaner, “Fix My PC” diagnostics, startup manager, network doctor, hardware info and activity history. Python + PySide6, SQLite, local-first, zero telemetry.</p>
             <div class="tags"><span class="tag">pyside6</span><span class="tag">windows</span><span class="tag">diagnostics</span><span class="tag">sqlite</span></div>
@@ -657,27 +730,194 @@
             </div>
           </article>
 
+          <article class="proj tilt" style="--bar:#4c7ca3">
+            <div class="proj-top">
+              <h3><a href="https://github.com/notebookworrk-cyber/dead-signal" target="_blank" rel="noopener">Dead Signal</a></h3>
+              <span class="flag">New drop</span>
+            </div>
+            <p>Third-person exploration and combat in Godot 4.7 — a scout drone at your side, districts that connect into one world, and a 399-check headless test suite keeping every system honest.</p>
+            <div class="tags"><span class="tag">godot-4.7</span><span class="tag">gdscript</span><span class="tag">game-dev</span><span class="tag">headless-tests</span></div>
+            <div class="proj-foot">
+              <span class="lang"><span class="dot" style="background:var(--dot-gd)"></span>GDScript</span>
+              <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>0</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3)">created 2 Dec 2026</span>
+              <span class="proj-links"><a href="https://github.com/notebookworrk-cyber/dead-signal" target="_blank" rel="noopener">Repo →</a></span>
+            </div>
+          </article>
+
+          <article class="proj tilt" style="--bar:#b8f135">
+            <div class="proj-top">
+              <h3><a href="https://github.com/notebookworrk-cyber/studentos-one" target="_blank" rel="noopener">StudentOS One</a></h3>
+              <span class="flag">New drop</span>
+            </div>
+            <p>The StudentOS core, rebuilt local-first: notes, planner, focus timer, progress tracking and an honest AI Hub. React + IndexedDB — your data never leaves the device.</p>
+            <div class="tags"><span class="tag">local-first</span><span class="tag">react</span><span class="tag">indexeddb</span><span class="tag">student-os</span></div>
+            <div class="proj-foot">
+              <span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span>
+              <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>0</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3)">created 2 Dec 2026</span>
+              <span class="proj-links"><a href="https://github.com/notebookworrk-cyber/studentos-one" target="_blank" rel="noopener">Repo →</a></span>
+            </div>
+          </article>
+
+          <article class="proj tilt" style="--bar:#ff7aa8">
+            <div class="proj-top">
+              <h3><a href="https://github.com/notebookworrk-cyber/studentos-mobile" target="_blank" rel="noopener">StudentOS Mobile</a></h3>
+              <span class="flag">New drop</span>
+            </div>
+            <p>StudentOS in your pocket — an Expo / pnpm mobile client for the ecosystem, sharing the same design tokens and components as the desktop and web builds.</p>
+            <div class="tags"><span class="tag">expo</span><span class="tag">react-native</span><span class="tag">pnpm</span><span class="tag">design-tokens</span></div>
+            <div class="proj-foot">
+              <span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span>
+              <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>0</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3)">created 2 Dec 2026</span>
+              <span class="proj-links"><a href="https://github.com/notebookworrk-cyber/studentos-mobile" target="_blank" rel="noopener">Repo →</a></span>
+            </div>
+          </article>
+
+          <article class="proj tilt" style="--bar:#ff4d2e">
+            <div class="proj-top">
+              <h3><a href="https://github.com/notebookworrk-cyber/clipforge" target="_blank" rel="noopener">ClipForge</a></h3>
+              <span class="flag">New drop</span>
+            </div>
+            <p>A free, local alternative to cloud short-video tools: Whisper transcribes, the best clips get ranked, faces stay framed in 9:16 and captions come baked in. No uploads, no subscriptions.</p>
+            <div class="tags"><span class="tag">whisper</span><span class="tag">video</span><span class="tag">local-ai</span><span class="tag">captions</span></div>
+            <div class="proj-foot">
+              <span class="lang"><span class="dot" style="background:var(--dot-py)"></span>Python</span>
+              <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>0</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3)">created 2 Dec 2026</span>
+              <span class="proj-links"><a href="https://github.com/notebookworrk-cyber/clipforge" target="_blank" rel="noopener">Repo →</a></span>
+            </div>
+          </article>
+
+          <article class="proj tilt" style="--bar:#ffc800">
+            <div class="proj-top">
+              <h3><a href="https://github.com/notebookworrk-cyber/airboard" target="_blank" rel="noopener">Airboard</a></h3>
+              <span class="flag">Prototype</span>
+            </div>
+            <p>A whiteboard you control with your bare hand — MediaPipe hand tracking, React and a two-layer canvas turn gestures into drawing. A prototype, but a working one.</p>
+            <div class="tags"><span class="tag">mediapipe</span><span class="tag">react</span><span class="tag">whiteboard</span><span class="tag">gestures</span></div>
+            <div class="proj-foot">
+              <span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span>
+              <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>0</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3)">created 2 Dec 2026</span>
+              <span class="proj-links"><a href="https://github.com/notebookworrk-cyber/airboard" target="_blank" rel="noopener">Repo →</a></span>
+            </div>
+          </article>
+
+          <article class="proj tilt" style="--bar:#2f6bff">
+            <div class="proj-top">
+              <h3><a href="https://github.com/notebookworrk-cyber/codeatlas" target="_blank" rel="noopener">CodeAtlas</a></h3>
+              <span class="flag">New drop</span>
+            </div>
+            <p>Local-first codebase analysis: dependency graphs, change-impact checks, Git intelligence and code-health signals, served by FastAPI + React. Your code stays on your machine.</p>
+            <div class="tags"><span class="tag">fastapi</span><span class="tag">code-analysis</span><span class="tag">git</span><span class="tag">react</span></div>
+            <div class="proj-foot">
+              <span class="lang"><span class="dot" style="background:var(--dot-py)"></span>Python</span>
+              <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>0</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3)">created 2 Dec 2026</span>
+              <span class="proj-links"><a href="https://github.com/notebookworrk-cyber/codeatlas" target="_blank" rel="noopener">Repo →</a></span>
+            </div>
+          </article>
+
+          <article class="proj tilt" style="--bar:#5da400">
+            <div class="proj-top">
+              <h3><a href="https://github.com/notebookworrk-cyber/student-os-rebirth" target="_blank" rel="noopener">StudentOS Rebirth</a></h3>
+              <span class="flag">New drop</span>
+            </div>
+            <p>StudentOS, reborn calm: a free, offline-first student operating system in plain HTML/CSS/JS. No build step, no accounts — sample data only until you make it yours.</p>
+            <div class="tags"><span class="tag">offline-first</span><span class="tag">vanilla-js</span><span class="tag">calm-tech</span><span class="tag">student-os</span></div>
+            <div class="proj-foot">
+              <span class="lang"><span class="dot" style="background:var(--dot-html)"></span>HTML</span>
+              <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>1</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3)">created 1 Dec 2026</span>
+              <span class="proj-links"><a href="https://github.com/notebookworrk-cyber/student-os-rebirth" target="_blank" rel="noopener">Repo →</a></span>
+            </div>
+          </article>
+
+          <article class="proj tilt" style="--bar:#14b8a6">
+            <div class="proj-top">
+              <h3><a href="https://github.com/notebookworrk-cyber/lucky-portfolio" target="_blank" rel="noopener">Lucky Portfolio</a></h3>
+              <span class="flag live">● This site</span>
+            </div>
+            <p>This very page, as a public repo: a 3D playground, a live GitHub feed, an ASCII jellyfish background and the project demos below. You're looking at it — the repo is the receipt.</p>
+            <div class="tags"><span class="tag">three-js</span><span class="tag">live-github</span><span class="tag">ascii-art</span><span class="tag">portfolio</span></div>
+            <div class="proj-foot">
+              <span class="lang"><span class="dot" style="background:var(--dot-html)"></span>HTML</span>
+              <span class="stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>1</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3)">created 1 Dec 2026</span>
+              <span class="proj-links"><a href="https://notebookworrk-cyber.github.io/lucky-portfolio/" target="_blank" rel="noopener">Live →</a><a href="https://github.com/notebookworrk-cyber/lucky-portfolio" target="_blank" rel="noopener">Repo →</a></span>
+            </div>
+          </article>
+
         </div>
       </section>
 
       <!-- ================= ALL REPOS ================= -->
-      <section aria-labelledby="repos-h" class="reveal">
+      <section aria-labelledby="repos-h" class="reveal" id="repos">
         <div class="sec-head">
           <h2 id="repos-h">Full discography</h2>
-          <span class="sec-note" id="repoCountNote">10 public · sorted by last push · tap a filter</span>
+          <span class="sec-note" id="repoCountNote">18 public · sorted by last push · tap a filter</span>
         </div>
-        <div class="search-row"><input class="search-input" id="repoSearch" type="search" placeholder="🔍 Search repos — try 'study', 'language', 'pc'…" aria-label="Search repositories" /></div>
+        <div class="search-row">
+          <div class="search-wrap">
+            <input class="search-input" id="repoSearch" type="search" placeholder="Search repos — try 'study', 'language', 'pc'…" aria-label="Search repositories" autocomplete="off" />
+            <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">×</button>
+          </div>
+          <span class="search-count" id="searchCount" aria-live="polite">18 shown · press <kbd>/</kbd> to search</span>
+        </div>
         <div class="filter-row" role="group" aria-label="Filter repositories by language">
           <button class="chipbtn" data-filter="all" aria-pressed="true">All</button>
           <button class="chipbtn" data-filter="Python" aria-pressed="false">Python</button>
           <button class="chipbtn" data-filter="TypeScript" aria-pressed="false">TypeScript</button>
           <button class="chipbtn" data-filter="JavaScript" aria-pressed="false">JavaScript</button>
           <button class="chipbtn" data-filter="HTML" aria-pressed="false">HTML</button>
+          <button class="chipbtn" data-filter="GDScript" aria-pressed="false">GDScript</button>
         </div>
         <div class="repo-list" id="repoList">
+          <div class="repo-row" data-lang="GDScript">
+            <span class="rname"><a href="https://github.com/notebookworrk-cyber/dead-signal" target="_blank" rel="noopener">dead-signal</a></span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-gd)"></span>GDScript</span><span>★ 0</span><span>2 Dec 2026</span></span>
+            <span class="rdesc">Godot 4.7 third-person exploration and combat game with a scout drone, connected districts and a 399-check headless test suite.</span>
+          </div>
+          <div class="repo-row" data-lang="TypeScript">
+            <span class="rname"><a href="https://github.com/notebookworrk-cyber/studentos-mobile" target="_blank" rel="noopener">studentos-mobile</a></span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span><span>★ 0</span><span>2 Dec 2026</span></span>
+            <span class="rdesc">Expo/pnpm mobile client for the StudentOS ecosystem with shared design tokens and components.</span>
+          </div>
+          <div class="repo-row" data-lang="TypeScript">
+            <span class="rname"><a href="https://github.com/notebookworrk-cyber/studentos-one" target="_blank" rel="noopener">studentos-one</a></span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span><span>★ 0</span><span>2 Dec 2026</span></span>
+            <span class="rdesc">Local-first student operating system: notes, planner, focus timer, progress and an honest AI Hub (React + IndexedDB).</span>
+          </div>
+          <div class="repo-row" data-lang="Python">
+            <span class="rname"><a href="https://github.com/notebookworrk-cyber/clipforge" target="_blank" rel="noopener">clipforge</a></span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-py)"></span>Python</span><span>★ 0</span><span>2 Dec 2026</span></span>
+            <span class="rdesc">Free, local alternative to cloud short-video tools: Whisper transcription, ranked clips, face-aware 9:16 and captions.</span>
+          </div>
+          <div class="repo-row" data-lang="TypeScript">
+            <span class="rname"><a href="https://github.com/notebookworrk-cyber/airboard" target="_blank" rel="noopener">airboard</a></span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span><span>★ 0</span><span>2 Dec 2026</span></span>
+            <span class="rdesc">Gesture-controlled whiteboard prototype using MediaPipe hand tracking, React and a two-layer canvas.</span>
+          </div>
+          <div class="repo-row" data-lang="Python">
+            <span class="rname"><a href="https://github.com/notebookworrk-cyber/codeatlas" target="_blank" rel="noopener">codeatlas</a></span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-py)"></span>Python</span><span>★ 0</span><span>2 Dec 2026</span></span>
+            <span class="rdesc">Local-first codebase analysis: dependency graphs, change impact, Git intelligence and code health (FastAPI + React).</span>
+          </div>
+          <div class="repo-row" data-lang="HTML">
+            <span class="rname"><a href="https://github.com/notebookworrk-cyber/student-os-rebirth" target="_blank" rel="noopener">student-os-rebirth</a></span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-html)"></span>HTML</span><span>★ 1</span><span>2 Dec 2026</span></span>
+            <span class="rdesc">StudentOS Rebirth — free, calm, offline-first student operating system in plain HTML/CSS/JS, with sample data only.</span>
+          </div>
+          <div class="repo-row" data-lang="HTML">
+            <span class="rname"><a href="https://github.com/notebookworrk-cyber/lucky-portfolio" target="_blank" rel="noopener">lucky-portfolio</a></span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-html)"></span>HTML</span><span>★ 1</span><span>2 Dec 2026</span></span>
+            <span class="rdesc">Lucky portfolio — 3D portfolio page with live GitHub feed, ASCII jellyfish background and project demos.</span>
+          </div>
           <div class="repo-row" data-lang="Python">
             <span class="rname"><a href="https://github.com/notebookworrk-cyber/zoya-easy-code" target="_blank" rel="noopener">zoya-easy-code</a></span>
-            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-py)"></span>Python</span><span>★ 2</span><span>30 Nov 2026</span></span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-py)"></span>Python</span><span>★ 2</span><span>2 Dec 2026</span></span>
             <span class="rdesc">Zoya 4.0 — beginner-friendly language + 15-module pure-Python SDK (AI, cloud, web, mobile, data science, security, DevOps, enterprise, robotics)</span>
           </div>
           <div class="repo-row" data-lang="Python">
@@ -685,20 +925,20 @@
             <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-py)"></span>Python</span><span>★ 0</span><span>28 Nov 2026</span></span>
             <span class="rdesc">NOVA Desk 2.0 — Windows PC maintenance &amp; diagnostics: storage cleaner, Fix My PC, startup manager, network doctor, hardware info</span>
           </div>
-          <div class="repo-row" data-lang="TypeScript">
+          <div class="repo-row" data-lang="HTML">
             <span class="rname"><a href="https://github.com/notebookworrk-cyber/notebookworrk-cyber.github.io" target="_blank" rel="noopener">notebookworrk-cyber.github.io</a></span>
-            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span><span>★ 0</span><span>24 Nov 2026</span></span>
-            <span class="rdesc">Meridian — the line between now and later. Local-first study planner, live at notebookworrk-cyber.github.io</span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-html)"></span>HTML</span><span>★ 1</span><span>2 Dec 2026</span></span>
+            <span class="rdesc">Meridian — a local-first study operating system: plan, focus, revise and track what you remember. Live at notebookworrk-cyber.github.io</span>
           </div>
           <div class="repo-row" data-lang="TypeScript">
             <span class="rname"><a href="https://github.com/notebookworrk-cyber/gesture-link" target="_blank" rel="noopener">gesture-link</a></span>
-            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span><span>★ 1</span><span>17 Nov 2026</span></span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span><span>★ 1</span><span>2 Dec 2026</span></span>
             <span class="rdesc">Gesture Link — Indian Sign Language (ISL) hand signs to text and speech, in the browser. MediaPipe Hands, free, no server.</span>
           </div>
           <div class="repo-row" data-lang="none">
             <span class="rname"><a href="https://github.com/notebookworrk-cyber/notebookworrk-cyber" target="_blank" rel="noopener">notebookworrk-cyber</a></span>
-            <span class="rmeta"><span class="lang">Profile README</span><span>★ 0</span><span>13 Nov 2026</span></span>
-            <span class="rdesc">The profile README repo — intro and the pinned project table</span>
+            <span class="rmeta"><span class="lang">Profile README</span><span>★ 0</span><span>2 Dec 2026</span></span>
+            <span class="rdesc">Developer profile — local-first tools, computer vision, student software and games.</span>
           </div>
           <div class="repo-row" data-lang="JavaScript">
             <span class="rname"><a href="https://github.com/notebookworrk-cyber/Apple-scanner-" target="_blank" rel="noopener">Apple-scanner-</a></span>
@@ -712,8 +952,8 @@
           </div>
           <div class="repo-row" data-lang="TypeScript">
             <span class="rname"><a href="https://github.com/notebookworrk-cyber/studentos" target="_blank" rel="noopener">studentos</a></span>
-            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span><span>★ 0</span><span>23 Aug 2026</span></span>
-            <span class="rdesc">StudentOS — TypeScript build of the student productivity suite</span>
+            <span class="rmeta"><span class="lang"><span class="dot" style="background:var(--dot-ts)"></span>TypeScript</span><span>★ 0</span><span>2 Dec 2026</span></span>
+            <span class="rdesc">StudentOS desktop — local-first student productivity suite: tasks, notes, planner, focus timer and local AI (Electron)</span>
           </div>
           <div class="repo-row" data-lang="JavaScript">
             <span class="rname"><a href="https://github.com/notebookworrk-cyber/student-os" target="_blank" rel="noopener">student-os</a></span>
@@ -730,7 +970,7 @@
       </section>
 
       <!-- ================= IN THE LAB ================= -->
-      <section aria-labelledby="lab-h" class="reveal">
+      <section aria-labelledby="lab-h" class="reveal" id="lab">
         <div class="sec-head">
           <h2 id="lab-h">In the lab — <span class="u">cooking rn</span></h2>
           <span class="sec-note">not on GitHub yet — or not public</span>
@@ -763,8 +1003,9 @@
       <section aria-labelledby="stack-h" class="reveal">
         <div class="sec-head"><h2 id="stack-h">My loadout</h2><span class="sec-note">hover a chip — go on</span></div>
         <div class="skills">
-          <span class="skill">Python<small>Zoya SDK · NOVA Desk · SYNAPSE</small></span>
-          <span class="skill">TypeScript<small>Gesture Link · Meridian</small></span>
+          <span class="skill">Python<small>Zoya SDK · NOVA Desk · ClipForge · CodeAtlas</small></span>
+          <span class="skill">TypeScript<small>Gesture Link · Meridian · StudentOS One</small></span>
+          <span class="skill">GDScript / Godot 4.7<small>Dead Signal</small></span>
           <span class="skill">JavaScript<small>Student OS · web apps</small></span>
           <span class="skill">PySide6 / Qt<small>desktop apps</small></span>
           <span class="skill">MediaPipe<small>hand tracking · vision</small></span>
@@ -850,7 +1091,7 @@
 
         <div class="resume-card" id="resumeCard">
           <h3>Lucky — Developer</h3>
-          <p class="r-sub">github.com/notebookworrk-cyber · on GitHub since Mar 2026 · <span id="resumeStats">10 public repos · 4 stars</span></p>
+          <p class="r-sub">github.com/notebookworrk-cyber · on GitHub since Mar 2026 · <span id="resumeStats">18 public repos · 7 stars</span></p>
           <p style="margin:0">Developer who learns by shipping: a programming language, an in-browser sign-language translator, a local-first study planner and a Windows PC diagnostics app — plus game, hardware and neuro-AI experiments.</p>
           <h4>Selected projects</h4>
           <ul>
@@ -858,6 +1099,9 @@
             <li><strong>Gesture Link</strong> (TypeScript, MediaPipe) — Indian Sign Language signs → text &amp; speech in the browser; 6-language UI, air whiteboard, training studio. Live on GitHub Pages.</li>
             <li><strong>Meridian</strong> (TypeScript, PWA) — local-first study planner with dial focus timer (5–90 min), leverage-ranked chapters, readiness ranges, weekly statement, offline + JSON backup. Live.</li>
             <li><strong>NOVA Desk 2.0</strong> (Python, PySide6, SQLite) — Windows PC maintenance &amp; diagnostics: safe storage cleaner, Fix My PC, startup manager, network doctor, hardware info. Local-first, no telemetry.</li>
+            <li><strong>Dead Signal</strong> (GDScript, Godot 4.7) — third-person exploration &amp; combat game with a scout drone, connected districts and a 399-check headless test suite.</li>
+            <li><strong>ClipForge</strong> (Python, Whisper) &amp; <strong>CodeAtlas</strong> (Python, FastAPI) — local-first tools: ranked short-video clips with captions, and codebase analysis with dependency graphs &amp; Git intelligence.</li>
+            <li><strong>StudentOS family</strong> — studentos-one (TypeScript, React + IndexedDB), studentos-mobile (Expo) and student-os-rebirth (plain HTML/CSS/JS): one local-first student OS across web, mobile and desktop. Plus <strong>Airboard</strong> (TypeScript, MediaPipe), a gesture-controlled whiteboard, and this portfolio itself (lucky-portfolio).</li>
             <li><strong>In the lab:</strong> DEAD AIR (Godot zombie survival), Drishti smart glasses for the blind (SEVA 2026 DTU), Project SYNAPSE (fruit-fly circuit + AI), ESP32 AI Pet.</li>
           </ul>
           <h4>Stack</h4>
@@ -873,7 +1117,7 @@
         <a href="https://notebookworrk-cyber.github.io/gesture-link/" target="_blank" rel="noopener">Gesture Link</a>
         <a href="#demos">Demos</a>
         <a href="#contact">Contact</a>
-        <span class="right">GitHub data: live via GitHub API when reachable · snapshot fallback 1 Dec 2026</span>
+        <span class="right">GitHub data: live via GitHub API when reachable · snapshot fallback 2 Dec 2026</span>
       </footer>
 
     </div>
@@ -915,10 +1159,13 @@
         var buttons = document.querySelectorAll('.chipbtn[data-filter]');
         var empty = document.getElementById('emptyNote');
         var searchInput = document.getElementById('repoSearch');
+        var searchClear = document.getElementById('searchClear');
+        var searchCount = document.getElementById('searchCount');
         var curFilter = 'all', curQuery = '';
         function applyFilter() {
-          var visible = 0;
+          var visible = 0, total = 0;
           document.querySelectorAll('.repo-row').forEach(function (row) {
+            total++;
             var langOk = curFilter === 'all' || row.getAttribute('data-lang') === curFilter;
             var qOk = !curQuery || row.textContent.toLowerCase().indexOf(curQuery) !== -1;
             var show = langOk && qOk;
@@ -927,6 +1174,8 @@
           });
           empty.style.display = visible === 0 ? 'block' : 'none';
           empty.textContent = visible === 0 ? 'No repos match that — try another word or clear the filter.' : '';
+          if (searchCount) searchCount.innerHTML = visible + ' of ' + total + ' shown' + (curQuery || curFilter !== 'all' ? ' · filtered' : ' · press <kbd>/</kbd> to search');
+          if (searchClear) searchClear.classList.toggle('show', !!curQuery);
         }
         buttons.forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -937,6 +1186,28 @@
           });
         });
         if (searchInput) searchInput.addEventListener('input', function () { curQuery = searchInput.value.trim().toLowerCase(); applyFilter(); });
+        if (searchClear) searchClear.addEventListener('click', function () { searchInput.value = ''; curQuery = ''; applyFilter(); searchInput.focus(); });
+        /* press / anywhere to jump to repo search */
+        document.addEventListener('keydown', function (e) {
+          if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement && document.activeElement.tagName || '')) { e.preventDefault(); var reposEl = document.getElementById('repos'); if (reposEl) reposEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); setTimeout(function () { if (searchInput) searchInput.focus(); }, reduced ? 0 : 420); }
+          if (e.key === 'Escape') { var panel = document.getElementById('chatPanel'); if (panel && panel.classList.contains('open')) { panel.classList.remove('open'); var fab = document.getElementById('chatFab'); if (fab) fab.setAttribute('aria-expanded', 'false'); } }
+        });
+        applyFilter();
+        /* sticky nav — highlight the section in view */
+        var navLinks = document.querySelectorAll('#topNavLinks a[data-nav]');
+        if ('IntersectionObserver' in window && navLinks.length) {
+          var navMap = {};
+          navLinks.forEach(function (a) { navMap[a.getAttribute('data-nav')] = a; });
+          var navObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (!en.isIntersecting) return;
+              navLinks.forEach(function (a) { a.classList.remove('active'); });
+              var link = navMap[en.target.id];
+              if (link) link.classList.add('active');
+            });
+          }, { rootMargin: '-18% 0px -62% 0px', threshold: 0 });
+          ['github','projects','repos','lab','demos','contact'].forEach(function (id) { var el = document.getElementById(id); if (el) navObs.observe(el); });
+        }
 
         /* rotating hero words */
         var words = ['AI tools', 'games', 'languages', 'student tools', 'PC doctors', 'sign translators'];
@@ -1243,7 +1514,7 @@
           return fmtDate(iso);
         }
         var LANG_COLORS = { TypeScript: '#3178c6', Python: '#3572A5', JavaScript: '#e3b341', CSS: '#663399', HTML: '#e34c26', GDScript: '#355570', 'C#': '#178600', Shell: '#89e051' };
-        var liveData = { repos: 10, stars: 4, live: false };
+        var liveData = { repos: 18, stars: 7, live: false };
 
         /* ============ 1) LIVE GITHUB FEED ============ */
         var liveStatus = document.getElementById('ghLiveStatus');
@@ -1289,6 +1560,8 @@
           if (note) { note.style.display = visible === 0 ? 'block' : 'none'; note.textContent = visible === 0 ? 'No repos match that — try another word or clear the filter.' : ''; }
           var cn = document.getElementById('repoCountNote');
           if (cn) cn.textContent = repos.length + ' public · live from GitHub · sorted by last push';
+          var sc = document.getElementById('searchCount');
+          if (sc) sc.innerHTML = visible + ' of ' + repos.length + ' shown · press <kbd>/</kbd> to search';
         }
         function renderActivity(events) {
           var ul = document.getElementById('activityList');
@@ -1350,11 +1623,11 @@
               renderLangs(totals);
             });
           }).catch(function () {
-            staleFeed('showing the 1 Dec 2026 snapshot — GitHub API unreachable or rate-limited right now');
+            staleFeed('showing the 2 Dec 2026 snapshot — GitHub API unreachable or rate-limited right now');
           });
           ghFetch('/users/' + GH_USER + '/events/public?per_page=15').then(renderActivity).catch(function () { /* snapshot activity stays */ });
         } else {
-          staleFeed('showing the 1 Dec 2026 snapshot — this browser cannot fetch live data');
+          staleFeed('showing the 2 Dec 2026 snapshot — this browser cannot fetch live data');
         }
 
         /* ============ 2) PROJECT DEMOS ============ */
@@ -1411,7 +1684,7 @@
             'LUCKY — Developer',
             'GitHub: https://github.com/notebookworrk-cyber',
             'Live: Meridian https://notebookworrk-cyber.github.io/ · Gesture Link https://notebookworrk-cyber.github.io/gesture-link/',
-            liveData.repos + ' public repositories · ' + liveData.stars + ' stars' + (liveData.live ? ' (live from GitHub)' : ' (snapshot, 1 Dec 2026)'),
+            liveData.repos + ' public repositories · ' + liveData.stars + ' stars' + (liveData.live ? ' (live from GitHub)' : ' (snapshot, 2 Dec 2026)'),
             '',
             'SUMMARY',
             'Developer who learns by shipping: a programming language, an in-browser sign-language translator, a local-first study planner and a Windows PC diagnostics app — plus game, hardware and neuro-AI experiments.',
@@ -1421,6 +1694,10 @@
             '• Gesture Link (TypeScript, MediaPipe) — Indian Sign Language signs to text & speech in the browser; 6-language UI, air whiteboard, training studio. Live on GitHub Pages.',
             '• Meridian (TypeScript, PWA) — local-first study planner: dial focus timer (5–90 min), leverage-ranked chapters, readiness ranges, weekly statement, offline + JSON backup. Live.',
             '• NOVA Desk 2.0 (Python, PySide6, SQLite) — Windows PC maintenance & diagnostics: safe storage cleaner, Fix My PC, startup manager, network doctor, hardware info. Local-first, no telemetry.',
+            '• Dead Signal (GDScript, Godot 4.7) — third-person exploration & combat game with a scout drone, connected districts and a 399-check headless test suite.',
+            '• ClipForge (Python, Whisper) — free local short-video tool: transcription, ranked clips, face-aware 9:16, captions. CodeAtlas (Python, FastAPI) — local-first codebase analysis: dependency graphs, change impact, Git intelligence.',
+            '• StudentOS family — studentos-one (TypeScript, React + IndexedDB), studentos-mobile (Expo), student-os-rebirth (HTML/CSS/JS): one local-first student OS across web, mobile and desktop.',
+            '• Airboard (TypeScript, MediaPipe) — gesture-controlled whiteboard prototype with hand tracking and a two-layer canvas.',
             '• In the lab: DEAD AIR (Godot zombie survival), Drishti smart glasses for the blind (SEVA 2026 DTU), Project SYNAPSE (fruit-fly circuit + AI), ESP32 AI Pet.',
             '',
             'STACK',
@@ -1440,17 +1717,23 @@
           { keys: ['meridian', 'study', 'planner', 'focus'], ans: 'Meridian is a local-first study planner — "the line between now and later." It has a physical-dial focus timer (5–90 min), leverage-based chapter ranking, readiness ranges, a weekly Statement card, reminders and offline PWA with JSON backup. Try the live demo on this page, or open https://notebookworrk-cyber.github.io/' },
           { keys: ['gesture', 'sign', 'isl', 'deaf', 'mediapipe'], ans: 'Gesture Link turns Indian Sign Language (ISL) hand signs into text and speech, entirely in the browser using MediaPipe Hands. It has a 6-language UI, an air whiteboard and a Training Studio. Live demo: https://notebookworrk-cyber.github.io/gesture-link/' },
           { keys: ['nova', 'pc', 'windows', 'diagnostic', 'cleaner'], ans: 'NOVA Desk 2.0 is a Windows PC maintenance and diagnostics app in Python + PySide6: safe storage cleaner, "Fix My PC" diagnostics, startup manager, network doctor, hardware info and activity history. SQLite, local-first, zero telemetry. Repo: https://github.com/notebookworrk-cyber/nova-desk' },
-          { keys: ['dead air', 'game', 'zombie', 'godot'], ans: 'DEAD AIR is a low-poly open-world zombie survival game in Godot 4.3, built to run on modest hardware. It has four original zombie classes: Drifter, Runner, Echo and Bulwark. It\'s in the lab — not public on GitHub yet.' },
+          { keys: ['dead signal', 'scout drone', '399'], ans: 'Dead Signal is a Godot 4.7 third-person exploration and combat game written in GDScript — you explore connected districts with a scout drone, and a 399-check headless test suite keeps the systems honest. It shipped publicly on 2 Dec 2026, separate from DEAD AIR. Repo: https://github.com/notebookworrk-cyber/dead-signal' },
+          { keys: ['clipforge', 'clip forge', 'whisper', 'short video', 'video tool'], ans: 'ClipForge is a free, local alternative to cloud short-video tools: Whisper transcribes your footage, the best clips get ranked, faces stay framed in face-aware 9:16, and captions are baked in — all in Python, nothing uploaded. Repo: https://github.com/notebookworrk-cyber/clipforge' },
+          { keys: ['codeatlas', 'code atlas', 'codebase', 'dependency graph'], ans: 'CodeAtlas is local-first codebase analysis: dependency graphs, change-impact checks, Git intelligence and code-health signals, built with FastAPI + React. Your code never leaves your machine. Repo: https://github.com/notebookworrk-cyber/codeatlas' },
+          { keys: ['airboard', 'air board', 'whiteboard'], ans: 'Airboard is a gesture-controlled whiteboard prototype — MediaPipe hand tracking plus React and a two-layer canvas, so you draw in the air with your hand. Repo: https://github.com/notebookworrk-cyber/airboard' },
+          { keys: ['rebirth', 'studentos one', 'studentos-one', 'studentos mobile', 'studentos-mobile'], ans: 'The StudentOS family grew on 1–2 Dec 2026: studentos-one is the local-first core (notes, planner, focus timer, progress, honest AI Hub — React + IndexedDB), studentos-mobile is the Expo/pnpm phone client with shared design tokens, and student-os-rebirth is the calm offline-first version in plain HTML/CSS/JS. Repos: https://github.com/notebookworrk-cyber/studentos-one · https://github.com/notebookworrk-cyber/studentos-mobile · https://github.com/notebookworrk-cyber/student-os-rebirth' },
+          { keys: ['portfolio', 'this site', 'jellyfish', 'ascii'], ans: 'This page itself is open source — the lucky-portfolio repo: a 3D portfolio with a live GitHub feed, the ASCII jellyfish background, project demos and this chat. Live at https://notebookworrk-cyber.github.io/lucky-portfolio/ · Repo: https://github.com/notebookworrk-cyber/lucky-portfolio' },
+          { keys: ['dead air', 'game', 'zombie', 'godot'], ans: 'DEAD AIR is a low-poly open-world zombie survival game in Godot 4.3, built to run on modest hardware. It has four original zombie classes: Drifter, Runner, Echo and Bulwark. It\'s in the lab — not public on GitHub yet. Don\'t confuse it with Dead Signal, the Godot 4.7 game that shipped publicly on 2 Dec 2026.' },
           { keys: ['drishti', 'glasses', 'blind', 'seva'], ans: 'Drishti is a pair of AI-powered smart glasses for blind and visually impaired users — obstacle and object detection with voice alerts, plus a phone app for navigation, live location and emergency alerts. Built for the SEVA 2026 DTU Youth Innovation Challenge.' },
           { keys: ['synapse', 'fly', 'brain', 'neuro'], ans: 'Project SYNAPSE pairs a reduced fruit-fly mushroom-body circuit with a small AI. The first pilot ran clean — 44/44 tests passing — and gave an honest negative result: the biology circuit learns weakly and the AI didn\'t improve it. A fix decision is next.' },
           { keys: ['pet', 'esp32', 'hardware', 'robot'], ans: 'The AI Pet is an ESP32 desk pet: OLED eyes, Gemini-powered voice, a servo arm that waves when happy, a PIR sensor that wakes it when you walk up, and a gesture sensor that answers a hand wave. Parts list is finalised; the build starts once parts arrive.' },
-          { keys: ['stack', 'skill', 'tech', 'tools', 'language use'], ans: 'Lucky\'s loadout: Python (Zoya SDK, NOVA Desk, SYNAPSE), TypeScript (Gesture Link, Meridian), JavaScript, PySide6/Qt for desktop apps, MediaPipe for hand tracking, Godot 4.3 for games, ESP32/Arduino for hardware, SQLite, PWAs, and Git & GitHub for everything.' },
+          { keys: ['stack', 'skill', 'tech', 'tools', 'language use'], ans: 'Lucky\'s loadout: Python (Zoya SDK, NOVA Desk, ClipForge, CodeAtlas, SYNAPSE), TypeScript (Gesture Link, Meridian, StudentOS One, Airboard), JavaScript, PySide6/Qt for desktop apps, MediaPipe for hand tracking, GDScript + Godot 4.7 (Dead Signal) and Godot 4.3 (DEAD AIR), Whisper + FastAPI, ESP32/Arduino for hardware, SQLite, PWAs, and Git & GitHub for everything.' },
           { keys: ['contact', 'hire', 'reach', 'email', 'talk', 'collab'], ans: 'Fastest way to reach Lucky is GitHub: https://github.com/notebookworrk-cyber — open an issue on any repo or start from the profile. The Contact + Résumé section on this page also has a downloadable résumé.' },
           { keys: ['resume', 'cv', 'download'], ans: 'The résumé is in the Contact + Résumé section of this page — you can read it there or download it as a .txt file with one click. It covers Zoya 4.0, Gesture Link, Meridian, NOVA Desk 2.0, the lab projects and the full stack.' },
-          { keys: ['stat', 'repo', 'star', 'github', 'how many'], ans: function () { return 'Live GitHub numbers: ' + liveData.repos + ' public repositories and ' + liveData.stars + ' stars earned' + (liveData.live ? ' — freshly fetched from the GitHub API just now.' : ' — from the 1 Dec 2026 snapshot (the live API was unreachable).') + ' Profile: https://github.com/notebookworrk-cyber'; } },
+          { keys: ['stat', 'repo', 'star', 'github', 'how many'], ans: function () { return 'Live GitHub numbers: ' + liveData.repos + ' public repositories and ' + liveData.stars + ' stars earned' + (liveData.live ? ' — freshly fetched from the GitHub API just now.' : ' — from the 2 Dec 2026 snapshot (the live API was unreachable).') + ' Profile: https://github.com/notebookworrk-cyber'; } },
           { keys: ['best', 'flagship', 'biggest', 'top project'], ans: 'By size and stars, Zoya 4.0 is the flagship — a full programming language + 15-module SDK with ~250 commits. By "try it right now," Meridian and Gesture Link win: both are live in the demos section of this page.' },
           { keys: ['demo', 'live', 'try'], ans: 'Two projects run live right here in the Demos section: Meridian (study planner) and Gesture Link (ISL translator). Pick one, hit "Load the live demo," and it runs inside this page — or open it full-screen from the demo bar.' },
-          { keys: ['student os', 'studentos', 'habit'], ans: 'Student OS is a student productivity suite (focus timer, tasks, AI chat, gamification, PWA) in JavaScript, with a TypeScript build called StudentOS. There\'s also Habit Bloom v2, an aesthetic habit tracker. All in the full repo list above.' },
+          { keys: ['student os', 'studentos', 'habit'], ans: 'Student OS is a student productivity suite (focus timer, tasks, AI chat, gamification, PWA) in JavaScript, with a TypeScript desktop build called StudentOS. The family now also has studentos-one (local-first core, React + IndexedDB), studentos-mobile (Expo) and student-os-rebirth (plain HTML/CSS/JS). There\'s also Habit Bloom v2, an aesthetic habit tracker. All in the full repo list above.' },
           { keys: ['who', 'about', 'lucky', 'yourself'], ans: 'Lucky is a developer who learns by shipping — ' + liveData.repos + ' public repos so far: tools that help people, from a study planner and a sign-language translator to smart glasses for the blind and a PC that diagnoses itself. Everything on this page links to the real repos.' },
           { keys: ['hello', 'namaste', 'good morning', 'good evening'], ans: 'Hey! Ask me about any project — try "What is Meridian?", "Tell me about Zoya", "Tech stack?" or "GitHub stats?"' }
         ];
@@ -1462,7 +1745,7 @@
             item.keys.forEach(function (k) { if (text.indexOf(k) !== -1) score += k.length; });
             if (score > bestScore) { bestScore = score; best = item; }
           });
-          if (!best) return 'I can only answer from the projects on this page — and that one isn\'t covered. Try asking about Zoya 4.0, Meridian, Gesture Link, NOVA Desk, DEAD AIR, Drishti, SYNAPSE, the AI Pet, the tech stack, GitHub stats, or how to contact Lucky.';
+          if (!best) return 'I can only answer from the projects on this page — and that one isn\'t covered. Try asking about Zoya 4.0, Meridian, Gesture Link, NOVA Desk, Dead Signal, ClipForge, CodeAtlas, Airboard, the StudentOS family, DEAD AIR, Drishti, SYNAPSE, the AI Pet, the tech stack, GitHub stats, or how to contact Lucky.';
           return typeof best.ans === 'function' ? best.ans() : best.ans;
         }
         var fab = document.getElementById('chatFab'), panel = document.getElementById('chatPanel');
